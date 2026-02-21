@@ -142,6 +142,7 @@ export type ActionName =
   | "wrapSelectionInFrame"
   | "toggleLassoTool"
   | "toggleShapeSwitch"
+  | "toggleDebugOverlay"
   | "togglePolygon";
 
 export type PanelComponentProps = {

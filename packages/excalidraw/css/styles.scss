@@ -125,6 +125,27 @@ body.excalidraw-cursor-resize * {
     position: absolute;
   }
 
+  .debug-overlay {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    position: absolute;
+    top: auto;
+    bottom: calc(0.75rem + 3rem);
+    right: 1rem;
+    left: auto;
+    padding: 0.5rem 0.75rem;
+    z-index: var(--zIndex-layerUI);
+    color: var(--text-primary-color);
+    background: var(--island-bg-color);
+    border: 1px solid var(--dialog-border-color);
+    border-radius: 0.75rem;
+    box-shadow: var(--modal-shadow);
+    pointer-events: none;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
   &__embeddable {
     width: 100%;
     height: 100%;

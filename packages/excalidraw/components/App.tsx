@@ -326,6 +326,7 @@ import { actionToggleHandTool, zoomToFit } from "../actions/actionCanvas";
 import { actionPaste } from "../actions/actionClipboard";
 import { actionCopyElementLink } from "../actions/actionElementLink";
 import { actionUnlockAllElements } from "../actions/actionElementLock";
+import { actionToggleDebugOverlay } from "../actions/actionToggleDebugOverlay";
 import {
   actionRemoveAllElementsFromFrame,
   actionSelectAllElementsInFrame,
@@ -700,6 +701,7 @@ class App extends React.Component<AppProps, AppState> {
       viewModeEnabled = false,
       zenModeEnabled = false,
       gridModeEnabled = false,
+      showDebugOverlay = false,
       objectsSnapModeEnabled = false,
       theme = defaultAppState.theme,
       name = `${t("labels.untitled")}-${getDateTime()}`,
@@ -805,6 +807,20 @@ class App extends React.Component<AppProps, AppState> {
     this.triggerRender();
     return result;
   };
+
+  private renderDebugOverlay(visibleCount: number, totalCount: number) {
+    if (!this.state.showDebugOverlay) {
+      return null;
+    }
+
+    return (
+      <div className="debug-overlay" role="status" aria-live="polite">
+        <div>{`Visible: ${visibleCount}`}</div>
+        <div>{`Total: ${totalCount}`}</div>
+        <div>{`Zoom: ${Math.round(this.state.zoom.value * 100)}%`}</div>
+      </div>
+    );
+  }
 
   private onWindowMessage(event: MessageEvent) {
     if (
@@ -2251,16 +2267,20 @@ class App extends React.Component<AppProps, AppState> {
                                 this.embedsValidationStatus,
                               elementsPendingErasure:
                                 this.elementsPendingErasure,
-                              pendingFlowchartNodes: null,
-                              theme: this.state.theme,
-                            }}
-                          />
-                        )}
-                        <InteractiveCanvas
-                          app={this}
-                          containerRef={this.excalidrawContainerRef}
-                          canvas={this.interactiveCanvas}
-                          elementsMap={elementsMap}
+                          pendingFlowchartNodes: null,
+                          theme: this.state.theme,
+                        }}
+                      />
+                    )}
+                    {this.renderDebugOverlay(
+                      visibleElements.length,
+                      this.scene.getNonDeletedElements().length,
+                    )}
+                    <InteractiveCanvas
+                      app={this}
+                      containerRef={this.excalidrawContainerRef}
+                      canvas={this.interactiveCanvas}
+                      elementsMap={elementsMap}
                           visibleElements={visibleElements}
                           allElementsMap={allElementsMap}
                           selectedElements={selectedElements}

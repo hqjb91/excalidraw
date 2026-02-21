@@ -15,6 +15,7 @@ import {
   actionToggleStats,
   actionToggleTheme,
   actionToggleZenMode,
+  actionToggleDebugOverlay,
 } from "../../actions";
 import { actionToggleViewMode } from "../../actions/actionToggleViewMode";
 import { getShortcutFromShortcutName } from "../../actions/shortcuts";
@@ -516,6 +517,24 @@ const PreferencesToggleElementPropertiesItem = () => {
   );
 };
 
+const PreferencesToggleDebugOverlayItem = () => {
+  const { t } = useI18n();
+  const actionManager = useExcalidrawActionManager();
+  const appState = useUIAppState();
+  return (
+    <DropdownMenuItemCheckbox
+      checked={appState.showDebugOverlay}
+      shortcut={getShortcutFromShortcutName("toggleDebugOverlay")}
+      onSelect={(event) => {
+        actionManager.executeAction(actionToggleDebugOverlay);
+        event.preventDefault();
+      }}
+    >
+      {t("labels.toggleDebugOverlay")}
+    </DropdownMenuItemCheckbox>
+  );
+};
+
 export const Preferences = ({
   children,
   additionalItems,
@@ -538,6 +557,7 @@ export const Preferences = ({
             <PreferencesToggleZenModeItem />
             <PreferencesToggleViewModeItem />
             <PreferencesToggleElementPropertiesItem />
+            <PreferencesToggleDebugOverlayItem />
           </>
         )}
         {additionalItems}
@@ -552,5 +572,6 @@ Preferences.ToggleGridMode = PreferencesToggleGridModeItem;
 Preferences.ToggleZenMode = PreferencesToggleZenModeItem;
 Preferences.ToggleViewMode = PreferencesToggleViewModeItem;
 Preferences.ToggleElementProperties = PreferencesToggleElementPropertiesItem;
+Preferences.ToggleDebugOverlay = PreferencesToggleDebugOverlayItem;
 
 Preferences.displayName = "Preferences";

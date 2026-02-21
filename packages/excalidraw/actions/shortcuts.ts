@@ -28,6 +28,7 @@ export type ShortcutName =
       | "copyAsPng"
       | "group"
       | "ungroup"
+      | "toggleDebugOverlay"
       | "gridMode"
       | "zenMode"
       | "objectsSnapMode"
@@ -94,6 +95,7 @@ const shortcutMap: Record<ShortcutName, string[]> = {
   copyAsPng: [getShortcutKey("Shift+Alt+C")],
   group: [getShortcutKey("CtrlOrCmd+G")],
   ungroup: [getShortcutKey("CtrlOrCmd+Shift+G")],
+  toggleDebugOverlay: [getShortcutKey("CtrlOrCmd+.")],
   gridMode: [getShortcutKey("CtrlOrCmd+'")],
   zenMode: [getShortcutKey("Alt+Z")],
   objectsSnapMode: [getShortcutKey("Alt+S")],
